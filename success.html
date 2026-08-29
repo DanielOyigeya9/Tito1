@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#dc2626">
+
+    <title>Order Received | Jemra</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header class="site-header">
+
+    <div class="container navbar centered-nav">
+
+        <a href="index.html"
+           class="logo">
+
+            JEM<span>RA</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<main class="success-page">
+
+    <div class="success-card">
+
+        <div class="success-icon">
+
+            <i class="fas fa-check"></i>
+
+        </div>
+
+
+        <span class="eyebrow">
+            ORDER CREATED
+        </span>
+
+
+        <h1>
+            You're all set!
+        </h1>
+
+
+        <p>
+            Your order has been prepared and is ready
+            to be sent to Jemra for confirmation.
+        </p>
+
+
+        <div class="order-number-box">
+
+            <span>
+                ORDER NUMBER
+            </span>
+
+            <strong id="orderNumber">
+                JEM-0000
+            </strong>
+
+        </div>
+
+
+        <div class="success-actions">
+
+            <a href="menu.html"
+               class="btn-primary">
+
+                Order Something Else
+
+            </a>
+
+            <a href="index.html"
+               class="btn-secondary">
+
+                Back Home
+
+            </a>
+
+        </div>
+
+
+        <p class="success-note">
+
+            If WhatsApp did not open automatically,
+            return to checkout and try placing the order again.
+
+        </p>
+
+    </div>
+
+</main>
+
+
+<script>
+
+const orderNumber =
+    localStorage.getItem("jemraLastOrder") || "JEM-0000";
+
+document.getElementById("orderNumber").textContent =
+    orderNumber;
+
+</script>
+
+
+</body>
+
+</html>

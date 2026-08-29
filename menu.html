@@ -1,0 +1,3694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+
+  <title>JEMRA · Menu | Order Online</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #fffcf7;
+      color: #1e1e1e;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :root {
+      --white: #ffffff;
+      --yellow: #FBBF24;
+      --yellow-dark: #F59E0B;
+      --red: #DC2626;
+      --red-dark: #B91C1C;
+      --gray-light: #f8f4f0;
+      --gray: #6b6b6b;
+      --border: #fff0d9;
+      --shadow: 0 20px 30px -10px rgba(0,0,0,0.06);
+      --shadow-red: 0 15px 30px rgba(220,38,38,0.15);
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* =====================================================
+       NAVBAR
+    ===================================================== */
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      position: relative;
+      flex-wrap: wrap;
+      min-height: 80px;
+    }
+
+    .logo-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 5;
+    }
+
+    .logo-text {
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: 4px;
+      background: linear-gradient(
+        135deg,
+        var(--red) 0%,
+        #c52828 80%
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .logo-tagline {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--yellow-dark);
+      letter-spacing: 6px;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2c2c2c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-order {
+      background: var(--red);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 16px rgba(220,38,38,0.2);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-order:hover {
+      background: var(--red-dark);
+      transform: scale(1.02);
+    }
+
+    .cart-nav-button {
+      position: relative;
+      background: var(--yellow);
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      cursor: pointer;
+      color: #1e1e1e;
+      font-size: 1.1rem;
+      transition: 0.2s;
+    }
+
+    .cart-nav-button:hover {
+      transform: scale(1.05);
+      background: var(--yellow-dark);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -4px;
+      right: -3px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 5px;
+      background: var(--red);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: var(--red);
+      cursor: pointer;
+    }
+
+    /* =====================================================
+       PAGE HERO
+    ===================================================== */
+
+    .menu-hero {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0,0,0,0.68),
+          rgba(0,0,0,0.38)
+        ),
+        url("https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1600")
+        center/cover;
+
+      min-height: 360px;
+      border-radius: 0 0 40px 40px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+      color: white;
+
+      padding: 60px 20px;
+    }
+
+    .menu-hero-content {
+      max-width: 850px;
+    }
+
+    .hero-badge {
+      background: var(--yellow);
+      color: #1e1e1e;
+      display: inline-block;
+      padding: 7px 20px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      border: 2px solid white;
+    }
+
+    .menu-hero h1 {
+      font-size: clamp(2.5rem, 9vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .menu-hero h1 span {
+      color: var(--yellow);
+    }
+
+    .menu-hero p {
+      font-size: clamp(1rem, 4vw, 1.25rem);
+      font-weight: 500;
+    }
+
+    /* =====================================================
+       CATEGORY BAR
+    ===================================================== */
+
+    .category-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,252,247,0.95);
+      backdrop-filter: blur(12px);
+      padding: 15px 0;
+      border-bottom: 1px solid #f2e6d8;
+    }
+
+    .category-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      justify-content: center;
+    }
+
+    .category-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-button {
+      border: 1px solid #f0dfc9;
+      background: white;
+      color: #333;
+      border-radius: 40px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .category-button:hover,
+    .category-button.active {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    /* =====================================================
+       MENU SECTION
+    ===================================================== */
+
+    .menu-section {
+      padding: 55px 0 80px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 span {
+      color: var(--red);
+      border-bottom: 6px solid var(--yellow);
+      padding-bottom: 7px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .menu-category {
+      margin-bottom: 65px;
+      scroll-margin-top: 100px;
+    }
+
+    .category-title {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .category-title h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .category-title .category-line {
+      height: 3px;
+      flex: 1;
+      background: var(--yellow);
+      border-radius: 5px;
+    }
+
+    /* =====================================================
+       FOOD CARDS
+    ===================================================== */
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 1fr)
+      );
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: all 0.25s;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--yellow);
+      box-shadow: var(--shadow-red);
+    }
+
+    .food-image {
+      width: 100%;
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: #f8f4f0;
+    }
+
+    .food-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-card:hover .food-image img {
+      transform: scale(1.06);
+    }
+
+    .image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        linear-gradient(
+          135deg,
+          #fff4d6,
+          #ffe8e3
+        );
+      color: var(--red);
+      text-align: center;
+    }
+
+    .image-placeholder i {
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+
+    .image-placeholder span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #777;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: var(--yellow);
+      color: #1e1e1e;
+      padding: 6px 12px;
+      border-radius: 30px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .food-info {
+      padding: 20px;
+    }
+
+    .food-info h4 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .food-description {
+      color: var(--gray);
+      font-size: 0.9rem;
+      min-height: 55px;
+      margin-bottom: 15px;
+    }
+
+    .food-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .food-price {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .add-button {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .add-button:hover {
+      background: var(--red-dark);
+      transform: scale(1.04);
+    }
+
+    .add-button i {
+      margin-right: 5px;
+    }
+
+    /* =====================================================
+       CART DRAWER
+    ===================================================== */
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: min(450px, 100%);
+      background: #fffcf7;
+      z-index: 101;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -20px 0 40px rgba(0,0,0,0.12);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 22px;
+      background: white;
+      border-bottom: 1px solid #f0e5d8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .cart-close {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 50%;
+      background: #f6eee5;
+      cursor: pointer;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 70px 20px;
+      color: #777;
+    }
+
+    .empty-cart i {
+      font-size: 4rem;
+      color: var(--yellow-dark);
+      margin-bottom: 20px;
+    }
+
+    .empty-cart h3 {
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .cart-item {
+      background: white;
+      border: 1px solid #f0e3d4;
+      border-radius: 17px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: 60px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .cart-item-image {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff2d2;
+    }
+
+    .cart-item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cart-item-image i {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      font-size: 1.5rem;
+    }
+
+    .cart-item h4 {
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .cart-item-price {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .quantity-controls button {
+      width: 27px;
+      height: 27px;
+      border: none;
+      border-radius: 50%;
+      background: var(--yellow);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .quantity-controls span {
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .remove-item {
+      background: transparent;
+      border: none;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .remove-item:hover {
+      color: var(--red);
+    }
+
+    .cart-footer {
+      background: white;
+      border-top: 1px solid #f0e5d8;
+      padding: 20px;
+    }
+
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .cart-total-row span:first-child {
+      color: #666;
+    }
+
+    .cart-total {
+      color: var(--red);
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+
+    .checkout-button {
+      width: 100%;
+      border: none;
+      background: var(--red);
+      color: white;
+      padding: 15px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .checkout-button:hover {
+      background: var(--red-dark);
+    }
+
+    .checkout-button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* =====================================================
+       CHECKOUT MODAL
+    ===================================================== */
+
+    .checkout-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .checkout-overlay.open {
+      display: flex;
+    }
+
+    .checkout-modal {
+      background: #fffcf7;
+      width: min(600px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 30px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.25);
+      animation: modalUp 0.25s ease;
+    }
+
+    @keyframes modalUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .checkout-header {
+      background: var(--red);
+      color: white;
+      padding: 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .checkout-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .checkout-close {
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .checkout-body {
+      padding: 25px;
+    }
+
+    .checkout-section {
+      margin-bottom: 25px;
+    }
+
+    .checkout-section h3 {
+      font-size: 1rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .order-type {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .order-type label {
+      cursor: pointer;
+    }
+
+    .order-type input {
+      display: none;
+    }
+
+    .order-type-card {
+      border: 2px solid #eadfd3;
+      background: white;
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .order-type-card i {
+      color: var(--red);
+      font-size: 1.5rem;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .order-type-card strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .order-type-card small {
+      color: #777;
+    }
+
+    .order-type input:checked + .order-type-card {
+      border-color: var(--red);
+      background: #fff5f3;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #e6d8ca;
+      border-radius: 12px;
+      background: white;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.08);
+    }
+
+    .form-group textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .checkout-summary {
+      background: white;
+      border: 1px solid #eee0d1;
+      border-radius: 17px;
+      padding: 15px;
+      margin-top: 20px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .summary-total {
+      border-top: 1px solid #eee0d1;
+      padding-top: 12px;
+      margin-top: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    .place-order-button {
+      width: 100%;
+      border: none;
+      background: var(--red);
+      color: white;
+      padding: 16px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.2s;
+    }
+
+    .place-order-button:hover {
+      background: var(--red-dark);
+    }
+
+    .notice {
+      background: #fff4d4;
+      border-left: 4px solid var(--yellow-dark);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      color: #614b14;
+      margin-top: 12px;
+    }
+
+    /* =====================================================
+       SUCCESS MESSAGE
+    ===================================================== */
+
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 50px 25px;
+    }
+
+    .success-screen.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .success-screen h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .success-close {
+      background: var(--red);
+      color: white;
+      border: none;
+      padding: 13px 25px;
+      border-radius: 40px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .footer {
+      background: #1e1e1e;
+      color: #eee;
+      padding: 40px 0 30px;
+      border-radius: 40px 40px 0 0;
+      margin-top: 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(160px, 1fr)
+      );
+      gap: 30px;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 4px;
+    }
+
+    .footer-logo span {
+      color: var(--yellow);
+    }
+
+    .footer p {
+      color: #ccc;
+    }
+
+    .footer a {
+      color: #bbb;
+      text-decoration: none;
+      display: block;
+      margin: 8px 0;
+    }
+
+    .footer a:hover {
+      color: var(--yellow);
+    }
+
+    .social {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #292929;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: var(--yellow);
+      transition: 0.2s;
+    }
+
+    .social a:hover {
+      background: var(--red);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      color: #888;
+      font-size: 0.9rem;
+      padding-top: 25px;
+      border-top: 1px solid #333;
+    }
+
+    /* =====================================================
+       TOAST
+    ===================================================== */
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 25px;
+      transform: translate(-50%, 100px);
+      background: #1e1e1e;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 40px;
+      z-index: 500;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      opacity: 0;
+      transition: 0.3s;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
+    @media (max-width: 900px) {
+
+      .navbar {
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .logo-center {
+        position: static;
+        transform: none;
+        margin: 0 auto;
+      }
+
+      .navbar {
+        justify-content: space-between;
+      }
+
+      .nav-right {
+        gap: 7px;
+      }
+
+      .btn-order {
+        padding: 8px 13px;
+      }
+
+      .cart-nav-button {
+        width: 42px;
+        height: 42px;
+      }
+
+      .category-bar {
+        justify-content: flex-start;
+      }
+
+      .menu-hero {
+        min-height: 320px;
+        border-radius: 0 0 30px 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .food-image {
+        height: 220px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-group.full {
+        grid-column: auto;
+      }
+
+      .order-type {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .checkout-body {
+        padding: 20px 16px;
+      }
+
+      .checkout-header {
+        padding: 20px 16px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 430px) {
+
+      .logo-text {
+        font-size: 1.8rem;
+        letter-spacing: 3px;
+      }
+
+      .logo-tagline {
+        font-size: 0.65rem;
+        letter-spacing: 4px;
+      }
+
+      .nav-right .btn-order {
+        display: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-title h3 {
+        font-size: 1.45rem;
+      }
+
+      .food-info h4 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<div class="container">
+
+  <nav class="navbar">
+
+    <button class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <div class="logo-center">
+      <div class="logo-text">JEMRA</div>
+      <div class="logo-tagline">FOOD · FLAVOR</div>
+    </div>
+
+    <div class="nav-right">
+
+      <button class="cart-nav-button" id="openCart">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+
+      <a href="#menu" class="btn-order">
+        <i class="fas fa-utensils"></i>
+        Order
+      </a>
+
+    </div>
+
+  </nav>
+
+</div>
+
+
+<!-- =====================================================
+     MENU HERO
+===================================================== -->
+
+<section class="menu-hero">
+
+  <div class="menu-hero-content">
+
+    <div class="hero-badge">
+      <i class="fas fa-utensils"></i>
+      JEMRA RESTAURANT
+    </div>
+
+    <h1>
+      GOOD FOOD.<br>
+      <span>GOOD MOOD.</span>
+    </h1>
+
+    <p>
+      Browse our menu and order your favorites.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CATEGORY NAVIGATION
+===================================================== -->
+
+<div class="category-wrapper">
+
+  <div class="container">
+
+    <div class="category-bar">
+
+      <button
+        class="category-button active"
+        data-target="starters">
+        Starters
+      </button>
+
+      <button
+        class="category-button"
+        data-target="mains">
+        Main Dishes
+      </button>
+
+      <button
+        class="category-button"
+        data-target="rice">
+        Rice
+      </button>
+
+      <button
+        class="category-button"
+        data-target="pastries">
+        Pastries
+      </button>
+
+      <button
+        class="category-button"
+        data-target="drinks">
+        Drinks
+      </button>
+
+      <button
+        class="category-button"
+        data-target="desserts">
+        Desserts
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+<main class="menu-section" id="menu">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>
+        <span>OUR MENU</span>
+      </h2>
+
+      <p>
+        Freshly prepared favorites made for you.
+        Add anything you like to your order.
+      </p>
+
+    </div>
+
+
+    <!-- ================= STARTERS ================= -->
+
+    <section
+      class="menu-category"
+      id="starters">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-bowl-food" style="color:var(--red);"></i>
+          Starters
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <!-- FOOD 1 -->
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <!-- Replace this image URL later -->
+            <img
+              src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Jemra Starter">
+
+            <span class="popular-badge">
+              Popular
+            </span>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Jemra Special Starter</h4>
+
+            <p class="food-description">
+              A delicious selection prepared to start your meal right.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦5,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Jemra Special Starter', 5500, 'https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FOOD 2 -->
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <img
+              src="https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Chicken Wings">
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Spicy Chicken Wings</h4>
+
+            <p class="food-description">
+              Tender chicken wings coated in our signature spicy sauce.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦7,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Spicy Chicken Wings', 7500, 'https://images.pexels.com/photos/1059905/pexels-photo-1059905.jpeg?auto=compress&cs=tinysrgb&w=800')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <!-- FOOD 3 -->
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Peppered Gizzard</h4>
+
+            <p class="food-description">
+              Deliciously seasoned gizzard tossed in fresh pepper sauce.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦6,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Peppered Gizzard', 6500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= MAIN DISHES ================= -->
+
+    <section
+      class="menu-category"
+      id="mains">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-drumstick-bite" style="color:var(--red);"></i>
+          Main Dishes
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <img
+              src="https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800"
+              alt="Grilled Chicken">
+
+            <span class="popular-badge">
+              Bestseller
+            </span>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Jemra Grilled Chicken</h4>
+
+            <p class="food-description">
+              Tender grilled chicken served with our special sides.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦12,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Jemra Grilled Chicken', 12500, 'https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=800')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Jemra Beef Special</h4>
+
+            <p class="food-description">
+              Tender beef prepared with rich spices and our house sauce.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦14,000
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Jemra Beef Special', 14000, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Fish & Chips</h4>
+
+            <p class="food-description">
+              Crispy fish served with golden chips and house sauce.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦11,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Fish & Chips', 11500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= RICE ================= -->
+
+    <section
+      class="menu-category"
+      id="rice">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-bowl-rice" style="color:var(--red);"></i>
+          Rice & Local Favorites
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Jemra Jollof Rice</h4>
+
+            <p class="food-description">
+              Rich Nigerian party-style jollof rice packed with flavor.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦6,000
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Jemra Jollof Rice', 6000, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Fried Rice Special</h4>
+
+            <p class="food-description">
+              Flavorful fried rice served with your choice of protein.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦6,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Fried Rice Special', 6500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Food Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Ofada Rice & Sauce</h4>
+
+            <p class="food-description">
+              Local Ofada rice served with rich traditional pepper sauce.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦8,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Ofada Rice & Sauce', 8500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= PASTRIES ================= -->
+
+    <section
+      class="menu-category"
+      id="pastries">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-cookie-bite" style="color:var(--red);"></i>
+          Pastries
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Pastry Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Chicken Pie</h4>
+
+            <p class="food-description">
+              Golden flaky pastry filled with seasoned chicken.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦2,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Chicken Pie', 2500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Pastry Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Meat Pie</h4>
+
+            <p class="food-description">
+              Classic Nigerian meat pie with a rich savory filling.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦2,000
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Meat Pie', 2000, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Pastry Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Sausage Roll</h4>
+
+            <p class="food-description">
+              Buttery pastry wrapped around a seasoned sausage filling.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦1,800
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Sausage Roll', 1800, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= DRINKS ================= -->
+
+    <section
+      class="menu-category"
+      id="drinks">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-glass-water" style="color:var(--red);"></i>
+          Drinks
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Drink Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Fresh Fruit Juice</h4>
+
+            <p class="food-description">
+              Freshly blended seasonal fruit juice.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦3,000
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Fresh Fruit Juice', 3000, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Drink Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Chapman</h4>
+
+            <p class="food-description">
+              Classic Nigerian Chapman cocktail served chilled.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦3,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Chapman', 3500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Drink Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Soft Drink</h4>
+
+            <p class="food-description">
+              Choice of chilled soft drink.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦1,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Soft Drink', 1500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================= DESSERTS ================= -->
+
+    <section
+      class="menu-category"
+      id="desserts">
+
+      <div class="category-title">
+
+        <h3>
+          <i class="fas fa-ice-cream" style="color:var(--red);"></i>
+          Desserts
+        </h3>
+
+        <div class="category-line"></div>
+
+      </div>
+
+
+      <div class="menu-grid">
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Dessert Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Jemra Cake Slice</h4>
+
+            <p class="food-description">
+              Soft and delicious cake served as the perfect finish.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦3,500
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Jemra Cake Slice', 3500, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+
+        <article class="menu-card">
+
+          <div class="food-image">
+
+            <div class="image-placeholder">
+
+              <i class="fas fa-image"></i>
+
+              <span>
+                Dessert Image Placeholder
+              </span>
+
+            </div>
+
+          </div>
+
+          <div class="food-info">
+
+            <h4>Ice Cream</h4>
+
+            <p class="food-description">
+              Creamy ice cream served chilled.
+            </p>
+
+            <div class="food-bottom">
+
+              <span class="food-price">
+                ₦3,000
+              </span>
+
+              <button
+                class="add-button"
+                onclick="addToCart('Ice Cream', 3000, '')">
+
+                <i class="fas fa-plus"></i>
+                Add
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+
+<!-- =====================================================
+     CART OVERLAY
+===================================================== -->
+
+<div
+  class="cart-overlay"
+  id="cartOverlay">
+</div>
+
+
+<!-- =====================================================
+     CART DRAWER
+===================================================== -->
+
+<aside
+  class="cart-drawer"
+  id="cartDrawer">
+
+  <div class="cart-header">
+
+    <h2>
+      <i class="fas fa-shopping-bag" style="color:var(--red);"></i>
+      Your Order
+    </h2>
+
+    <button
+      class="cart-close"
+      id="closeCart">
+
+      <i class="fas fa-times"></i>
+
+    </button>
+
+  </div>
+
+
+  <div
+    class="cart-items"
+    id="cartItems">
+
+    <div class="empty-cart">
+
+      <i class="fas fa-shopping-basket"></i>
+
+      <h3>
+        Your order is empty
+      </h3>
+
+      <p>
+        Add something delicious from the menu.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <div class="cart-footer">
+
+    <div class="cart-total-row">
+
+      <span>
+        Total
+      </span>
+
+      <span
+        class="cart-total"
+        id="cartTotal">
+
+        ₦0
+
+      </span>
+
+    </div>
+
+    <button
+      class="checkout-button"
+      id="checkoutButton"
+      disabled>
+
+      Continue to Checkout
+      <i class="fas fa-arrow-right"></i>
+
+    </button>
+
+  </div>
+
+</aside>
+
+
+<!-- =====================================================
+     CHECKOUT MODAL
+===================================================== -->
+
+<div
+  class="checkout-overlay"
+  id="checkoutOverlay">
+
+
+  <div class="checkout-modal">
+
+
+    <div
+      class="checkout-header">
+
+      <h2>
+        Complete Your Order
+      </h2>
+
+      <button
+        class="checkout-close"
+        id="closeCheckout">
+
+        <i class="fas fa-times"></i>
+
+      </button>
+
+    </div>
+
+
+    <!-- FORM -->
+
+    <div
+      class="checkout-body"
+      id="checkoutForm">
+
+
+      <div class="checkout-section">
+
+        <h3>
+          How would you like to receive your order?
+        </h3>
+
+
+        <div class="order-type">
+
+
+          <label>
+
+            <input
+              type="radio"
+              name="orderType"
+              value="pickup"
+              checked>
+
+            <div class="order-type-card">
+
+              <i class="fas fa-store"></i>
+
+              <strong>
+                Pickup
+              </strong>
+
+              <small>
+                Collect at Jemra
+              </small>
+
+            </div>
+
+          </label>
+
+
+          <label>
+
+            <input
+              type="radio"
+              name="orderType"
+              value="delivery">
+
+            <div class="order-type-card">
+
+              <i class="fas fa-motorcycle"></i>
+
+              <strong>
+                Delivery
+              </strong>
+
+              <small>
+                Delivered to you
+              </small>
+
+            </div>
+
+          </label>
+
+
+        </div>
+
+      </div>
+
+
+      <div class="checkout-section">
+
+        <h3>
+          Your Details
+        </h3>
+
+
+        <div class="form-grid">
+
+
+          <div class="form-group">
+
+            <label>
+              Full Name *
+            </label>
+
+            <input
+              type="text"
+              id="customerName"
+              placeholder="Your name"
+              required>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label>
+              Phone Number *
+            </label>
+
+            <input
+              type="tel"
+              id="customerPhone"
+              placeholder="080..."
+              required>
+
+          </div>
+
+
+          <div
+            class="form-group full"
+            id="addressGroup"
+            style="display:none;">
+
+            <label>
+              Delivery Address
+            </label>
+
+            <textarea
+              id="customerAddress"
+              placeholder="Enter your delivery address"></textarea>
+
+          </div>
+
+
+          <div class="form-group full">
+
+            <label>
+              Additional Notes
+            </label>
+
+            <textarea
+              id="customerNotes"
+              placeholder="Any special requests?"></textarea>
+
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+      <div class="checkout-summary">
+
+        <h3 style="margin-bottom:12px;">
+          Order Summary
+        </h3>
+
+        <div id="checkoutSummaryItems"></div>
+
+        <div class="summary-row summary-total">
+
+          <span>
+            Total
+          </span>
+
+          <span id="checkoutTotal">
+            ₦0
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="notice">
+
+        <i class="fas fa-info-circle"></i>
+
+        This website currently prepares your order.
+        Payment and final confirmation can be connected later.
+
+      </div>
+
+
+      <button
+        class="place-order-button"
+        id="placeOrder">
+
+        <i class="fas fa-check"></i>
+        Place Order
+
+      </button>
+
+
+    </div>
+
+
+    <!-- SUCCESS -->
+
+    <div
+      class="success-screen"
+      id="successScreen">
+
+      <div class="success-icon">
+
+        <i class="fas fa-check"></i>
+
+      </div>
+
+      <h2>
+        Order Received!
+      </h2>
+
+      <p>
+        Your order has been prepared successfully.
+        Jemra will use the details you provided to process it.
+      </p>
+
+      <button
+        class="success-close"
+        id="successClose">
+
+        Done
+
+      </button>
+
+    </div>
+
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+
+      <div>
+
+        <div class="footer-logo">
+          JEMRA<span>.</span>
+        </div>
+
+        <p style="margin:20px 0;">
+
+          Good food.
+          Good mood.
+          Good memories.
+
+        </p>
+
+
+        <div class="social">
+
+          <a href="#" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+
+          <a href="#" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+
+          <a href="#" aria-label="TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <h4 style="color:white;margin-bottom:20px;">
+          Hours
+        </h4>
+
+        <p>
+          Mon–Thu: 11am – 10pm
+        </p>
+
+        <p>
+          Fri–Sat: 11am – 12am
+        </p>
+
+        <p>
+          Sun: 10am – 9pm
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h4 style="color:white;margin-bottom:20px;">
+          Contact
+        </h4>
+
+        <p>
+          <i class="fas fa-phone"></i>
+          Phone coming soon
+        </p>
+
+        <p>
+          <i class="fas fa-envelope"></i>
+          Email coming soon
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <h4 style="color:white;margin-bottom:20px;">
+          Quick Links
+        </h4>
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="menu.html">
+          Menu
+        </a>
+
+        <a href="about.html">
+          About Jemra
+        </a>
+
+        <a href="contact.html">
+          Contact
+        </a>
+
+      </div>
+
+
+    </div>
+
+
+    <div class="copyright">
+
+      © 2026 JEMRA · All rights reserved.
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<!-- =====================================================
+     TOAST
+===================================================== -->
+
+<div
+  class="toast"
+  id="toast">
+
+  Added to your order!
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+  /* =====================================================
+     CART DATA
+  ===================================================== */
+
+  let cart = JSON.parse(
+    localStorage.getItem("jemraCart") || "[]"
+  );
+
+
+  /* =====================================================
+     DOM
+  ===================================================== */
+
+  const cartDrawer =
+    document.getElementById("cartDrawer");
+
+  const cartOverlay =
+    document.getElementById("cartOverlay");
+
+  const cartItems =
+    document.getElementById("cartItems");
+
+  const cartTotal =
+    document.getElementById("cartTotal");
+
+  const cartCount =
+    document.getElementById("cartCount");
+
+  const checkoutButton =
+    document.getElementById("checkoutButton");
+
+  const checkoutOverlay =
+    document.getElementById("checkoutOverlay");
+
+  const checkoutTotal =
+    document.getElementById("checkoutTotal");
+
+  const checkoutSummaryItems =
+    document.getElementById("checkoutSummaryItems");
+
+  const toast =
+    document.getElementById("toast");
+
+
+  /* =====================================================
+     FORMAT MONEY
+  ===================================================== */
+
+  function formatMoney(amount) {
+
+    return "₦" + amount.toLocaleString("en-NG");
+
+  }
+
+
+  /* =====================================================
+     SAVE CART
+  ===================================================== */
+
+  function saveCart() {
+
+    localStorage.setItem(
+      "jemraCart",
+      JSON.stringify(cart)
+    );
+
+  }
+
+
+  /* =====================================================
+     ADD TO CART
+  ===================================================== */
+
+  function addToCart(
+    name,
+    price,
+    image
+  ) {
+
+    const existing =
+      cart.find(item => item.name === name);
+
+
+    if (existing) {
+
+      existing.quantity += 1;
+
+    } else {
+
+      cart.push({
+
+        name: name,
+
+        price: price,
+
+        image: image,
+
+        quantity: 1
+
+      });
+
+    }
+
+
+    saveCart();
+
+    renderCart();
+
+    showToast(
+      name + " added to your order"
+    );
+
+  }
+
+
+  /* =====================================================
+     CHANGE QUANTITY
+  ===================================================== */
+
+  function changeQuantity(
+    index,
+    amount
+  ) {
+
+    cart[index].quantity += amount;
+
+
+    if (cart[index].quantity <= 0) {
+
+      cart.splice(index, 1);
+
+    }
+
+
+    saveCart();
+
+    renderCart();
+
+  }
+
+
+  /* =====================================================
+     REMOVE
+  ===================================================== */
+
+  function removeItem(index) {
+
+    const removed =
+      cart[index].name;
+
+    cart.splice(index, 1);
+
+    saveCart();
+
+    renderCart();
+
+    showToast(
+      removed + " removed"
+    );
+
+  }
+
+
+  /* =====================================================
+     CART TOTAL
+  ===================================================== */
+
+  function getCartTotal() {
+
+    return cart.reduce(
+      (total, item) =>
+        total + (
+          item.price *
+          item.quantity
+        ),
+      0
+    );
+
+  }
+
+
+  /* =====================================================
+     CART COUNT
+  ===================================================== */
+
+  function getCartCount() {
+
+    return cart.reduce(
+      (total, item) =>
+        total + item.quantity,
+      0
+    );
+
+  }
+
+
+  /* =====================================================
+     RENDER CART
+  ===================================================== */
+
+  function renderCart() {
+
+    const count =
+      getCartCount();
+
+    const total =
+      getCartTotal();
+
+
+    cartCount.textContent =
+      count;
+
+
+    cartTotal.textContent =
+      formatMoney(total);
+
+
+    checkoutButton.disabled =
+      cart.length === 0;
+
+
+    if (cart.length === 0) {
+
+      cartItems.innerHTML = `
+
+        <div class="empty-cart">
+
+          <i class="fas fa-shopping-basket"></i>
+
+          <h3>
+            Your order is empty
+          </h3>
+
+          <p>
+            Add something delicious from the menu.
+          </p>
+
+        </div>
+
+      `;
+
+      return;
+
+    }
+
+
+    cartItems.innerHTML =
+      cart.map(
+        (item, index) => `
+
+          <div class="cart-item">
+
+            <div class="cart-item-image">
+
+              ${
+                item.image
+
+                ?
+
+                `<img
+                  src="${item.image}"
+                  alt="${item.name}">
+                `
+
+                :
+
+                `<i class="fas fa-utensils"></i>`
+              }
+
+            </div>
+
+
+            <div>
+
+              <h4>
+                ${item.name}
+              </h4>
+
+              <div class="cart-item-price">
+
+                ${formatMoney(item.price)}
+
+              </div>
+
+
+              <div class="quantity-controls">
+
+                <button
+                  onclick="changeQuantity(${index}, -1)">
+                  −
+                </button>
+
+                <span>
+                  ${item.quantity}
+                </span>
+
+                <button
+                  onclick="changeQuantity(${index}, 1)">
+                  +
+                </button>
+
+              </div>
+
+            </div>
+
+
+            <button
+              class="remove-item"
+              onclick="removeItem(${index})">
+
+              <i class="fas fa-trash"></i>
+
+            </button>
+
+          </div>
+
+        `
+      ).join("");
+
+  }
+
+
+  /* =====================================================
+     OPEN CART
+  ===================================================== */
+
+  function openCart() {
+
+    cartDrawer.classList.add("open");
+
+    cartOverlay.classList.add("open");
+
+    document.body.style.overflow =
+      "hidden";
+
+  }
+
+
+  /* =====================================================
+     CLOSE CART
+  ===================================================== */
+
+  function closeCart() {
+
+    cartDrawer.classList.remove("open");
+
+    cartOverlay.classList.remove("open");
+
+    document.body.style.overflow =
+      "";
+
+  }
+
+
+  document
+    .getElementById("openCart")
+    .addEventListener(
+      "click",
+      openCart
+    );
+
+
+  document
+    .getElementById("closeCart")
+    .addEventListener(
+      "click",
+      closeCart
+    );
+
+
+  cartOverlay.addEventListener(
+    "click",
+    closeCart
+  );
+
+
+  /* =====================================================
+     CHECKOUT
+  ===================================================== */
+
+  checkoutButton.addEventListener(
+    "click",
+    function() {
+
+      if (cart.length === 0)
+        return;
+
+
+      closeCart();
+
+      renderCheckoutSummary();
+
+      checkoutOverlay.classList.add(
+        "open"
+      );
+
+      document.body.style.overflow =
+        "hidden";
+
+    }
+  );
+
+
+  /* =====================================================
+     CHECKOUT SUMMARY
+  ===================================================== */
+
+  function renderCheckoutSummary() {
+
+    checkoutSummaryItems.innerHTML =
+      cart.map(
+        item => `
+
+          <div class="summary-row">
+
+            <span>
+              ${item.name}
+              × ${item.quantity}
+            </span>
+
+            <strong>
+              ${formatMoney(
+                item.price *
+                item.quantity
+              )}
+            </strong>
+
+          </div>
+
+        `
+      ).join("");
+
+
+    checkoutTotal.textContent =
+      formatMoney(
+        getCartTotal()
+      );
+
+  }
+
+
+  /* =====================================================
+     CLOSE CHECKOUT
+  ===================================================== */
+
+  document
+    .getElementById("closeCheckout")
+    .addEventListener(
+      "click",
+      function() {
+
+        checkoutOverlay.classList.remove(
+          "open"
+        );
+
+        document.body.style.overflow =
+          "";
+
+      }
+    );
+
+
+  /* =====================================================
+     DELIVERY / PICKUP
+  ===================================================== */
+
+  const orderTypeInputs =
+    document.querySelectorAll(
+      'input[name="orderType"]'
+    );
+
+  const addressGroup =
+    document.getElementById(
+      "addressGroup"
+    );
+
+
+  orderTypeInputs.forEach(
+    input => {
+
+      input.addEventListener(
+        "change",
+        function() {
+
+          if (
+            this.value ===
+            "delivery"
+          ) {
+
+            addressGroup.style.display =
+              "block";
+
+          } else {
+
+            addressGroup.style.display =
+              "none";
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+  /* =====================================================
+     PLACE ORDER
+  ===================================================== */
+
+  document
+    .getElementById("placeOrder")
+    .addEventListener(
+      "click",
+      function() {
+
+        const name =
+          document
+            .getElementById(
+              "customerName"
+            )
+            .value.trim();
+
+
+        const phone =
+          document
+            .getElementById(
+              "customerPhone"
+            )
+            .value.trim();
+
+
+        const type =
+          document.querySelector(
+            'input[name="orderType"]:checked'
+          ).value;
+
+
+        const address =
+          document
+            .getElementById(
+              "customerAddress"
+            )
+            .value.trim();
+
+
+        if (!name || !phone) {
+
+          alert(
+            "Please enter your name and phone number."
+          );
+
+          return;
+
+        }
+
+
+        if (
+          type === "delivery" &&
+          !address
+        ) {
+
+          alert(
+            "Please enter your delivery address."
+          );
+
+          return;
+
+        }
+
+
+        /*
+          FRONTEND-ONLY VERSION
+
+          Nothing is sent to a server here.
+
+          Later we can connect this button
+          to WhatsApp, email, Paystack,
+          Firebase, Supabase, etc.
+        */
+
+
+        const order = {
+
+          orderNumber:
+            "JEMRA-" +
+            Date.now()
+              .toString()
+              .slice(-6),
+
+          customer: name,
+
+          phone: phone,
+
+          type: type,
+
+          address: address,
+
+          notes:
+            document
+              .getElementById(
+                "customerNotes"
+              )
+              .value.trim(),
+
+          items: cart,
+
+          total: getCartTotal(),
+
+          date:
+            new Date()
+              .toISOString()
+
+        };
+
+
+        console.log(
+          "JEMRA ORDER:",
+          order
+        );
+
+
+        /*
+          Save the latest order locally.
+        */
+
+        localStorage.setItem(
+          "jemraLastOrder",
+          JSON.stringify(order)
+        );
+
+
+        /*
+          Clear cart
+        */
+
+        cart = [];
+
+        saveCart();
+
+        renderCart();
+
+
+        /*
+          Show success
+        */
+
+        document
+          .getElementById(
+            "checkoutForm"
+          )
+          .style.display =
+          "none";
+
+
+        document
+          .getElementById(
+            "successScreen"
+          )
+          .classList.add(
+            "show"
+          );
+
+      }
+    );
+
+
+  /* =====================================================
+     SUCCESS CLOSE
+  ===================================================== */
+
+  document
+    .getElementById("successClose")
+    .addEventListener(
+      "click",
+      function() {
+
+        checkoutOverlay.classList.remove(
+          "open"
+        );
+
+        document.body.style.overflow =
+          "";
+
+        document
+          .getElementById(
+            "checkoutForm"
+          )
+          .style.display =
+          "block";
+
+        document
+          .getElementById(
+            "successScreen"
+          )
+          .classList.remove(
+            "show"
+          );
+
+      }
+    );
+
+
+  /* =====================================================
+     CATEGORY BUTTONS
+  ===================================================== */
+
+  document
+    .querySelectorAll(
+      ".category-button"
+    )
+    .forEach(button => {
+
+      button.addEventListener(
+        "click",
+        function() {
+
+          const target =
+            document.getElementById(
+              this.dataset.target
+            );
+
+
+          if (target) {
+
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+
+          }
+
+
+          document
+            .querySelectorAll(
+              ".category-button"
+            )
+            .forEach(btn =>
+              btn.classList.remove(
+                "active"
+              )
+            );
+
+
+          this.classList.add(
+            "active"
+          );
+
+        }
+      );
+
+    });
+
+
+  /* =====================================================
+     MOBILE NAV
+  ===================================================== */
+
+  const toggleBtn =
+    document.getElementById(
+      "menuToggle"
+    );
+
+  const navLinks =
+    document.getElementById(
+      "navLinks"
+    );
+
+
+  toggleBtn.addEventListener(
+    "click",
+    function(e) {
+
+      e.stopPropagation();
+
+      navLinks.classList.toggle(
+        "active-mobile"
+      );
+
+
+      const icon =
+        toggleBtn.querySelector(
+          "i"
+        );
+
+
+      if (
+        navLinks.classList.contains(
+          "active-mobile"
+        )
+      ) {
+
+        icon.classList.remove(
+          "fa-bars"
+        );
+
+        icon.classList.add(
+          "fa-times"
+        );
+
+      } else {
+
+        icon.classList.remove(
+          "fa-times"
+        );
+
+        icon.classList.add(
+          "fa-bars"
+        );
+
+      }
+
+    }
+  );
+
+
+  /* Mobile nav styling */
+
+  const mobileNavStyle =
+    document.createElement(
+      "style"
+    );
+
+
+  mobileNavStyle.textContent = `
+
+    @media (max-width: 900px) {
+
+      #navLinks.active-mobile {
+
+        display: flex !important;
+
+        flex-direction: column;
+
+        position: absolute;
+
+        top: 72px;
+
+        left: 16px;
+
+        right: 16px;
+
+        background: white;
+
+        padding: 24px 25px;
+
+        border-radius: 25px;
+
+        box-shadow:
+          0 20px 35px
+          rgba(0,0,0,0.15);
+
+        z-index: 100;
+
+        gap: 16px;
+
+        border:
+          1px solid #ffe6cc;
+
+      }
+
+    }
+
+  `;
+
+
+  document.head.appendChild(
+    mobileNavStyle
+  );
+
+
+  /* =====================================================
+     TOAST
+  ===================================================== */
+
+  let toastTimeout;
+
+
+  function showToast(message) {
+
+    toast.textContent =
+      message;
+
+
+    toast.classList.add(
+      "show"
+    );
+
+
+    clearTimeout(
+      toastTimeout
+    );
+
+
+    toastTimeout =
+      setTimeout(
+        () => {
+
+          toast.classList.remove(
+            "show"
+          );
+
+        },
+        2200
+      );
+
+  }
+
+
+  /* =====================================================
+     INITIALIZE
+  ===================================================== */
+
+  renderCart();
+
+</script>
+
+</body>
+</html>
